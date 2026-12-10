@@ -15,6 +15,7 @@ object Relay {
     @Volatile var connected = false
     private val seen = LinkedHashSet<String>()   // shared, so two relay threads can never run one command twice
     private val worker = Executors.newSingleThreadExecutor()
+    private val sender = Executors.newCachedThreadPool()   // slow replies must not block commands
     private const val BASE = "https://ntfy.sh/"
 
     private fun topic(svc: ControlService) = "ar" + Prefs.token(svc)
@@ -70,10 +71,11 @@ object Relay {
         } catch (e: Exception) {
             JSONObject().put("error", e.toString()).toString()
         }
-        publish(svc, "$rid|$body")
+        sender.execute { publish(svc, "$rid|$body") }
     }
 
     private fun publish(svc: ControlService, text: String) {
+        var limited = 0
         repeat(80) {
             try {
                 val c = URL("$BASE${topic(svc)}-r").openConnection() as HttpURLConnection
@@ -82,7 +84,12 @@ object Relay {
                 c.connectTimeout = 8000
                 c.readTimeout = 8000
                 c.outputStream.use { it.write(text.toByteArray()) }
-                if (c.responseCode in 200..299) return
+                val code = c.responseCode
+                if (code in 200..299) return
+                if (code == 429) {   // rate limited: back off, then give up
+                    if (++limited >= 3) return
+                    Thread.sleep(30_000)
+                }
             } catch (_: Exception) {
             }
             Thread.sleep(3000)

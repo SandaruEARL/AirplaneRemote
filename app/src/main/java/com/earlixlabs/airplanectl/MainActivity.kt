@@ -20,6 +20,7 @@ import android.text.InputType
 import android.text.TextWatcher
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsets
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -46,6 +47,7 @@ class MainActivity : Activity() {
     private lateinit var relayStatus: TextView
     private lateinit var backend: TextView
     private lateinit var addrs: TextView
+    private lateinit var toggle: Button
     private val rows = mutableMapOf<Control.Kind, TextView>()
     private val tick = object : Runnable {
         override fun run() { refresh(); handler.postDelayed(this, 1000) }
@@ -122,7 +124,7 @@ class MainActivity : Activity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(28), dp(18), dp(18))
+            setPadding(dp(18), dp(16), dp(18), dp(18))
         }
         root.addView(label("Airplane Remote", 25f, TEXT, true))
         root.addView(label("Controls radios from your computer through an always-on relay", 12f, MUTED).apply {
@@ -168,15 +170,32 @@ class MainActivity : Activity() {
         root.addView(btn("Enable accessibility", ACC, BG) {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         })
-        root.addView(btn("Start", GREEN, BG) {
-            Prefs.setPort(this, portView.text.toString().toIntOrNull() ?: 8765)
-            startForegroundService(Intent(this, ControlService::class.java))
-        })
-        root.addView(btn("Stop", CARD, TEXT) {
-            stopService(Intent(this, ControlService::class.java))
-        })
+        toggle = btn("Start", GREEN, BG) {
+            if (ControlService.running) {
+                stopService(Intent(this, ControlService::class.java))
+            } else {
+                Prefs.setPort(this, portView.text.toString().toIntOrNull() ?: 8765)
+                startForegroundService(Intent(this, ControlService::class.java))
+            }
+        }
+        root.addView(toggle)
 
-        setContentView(ScrollView(this).apply { setBackgroundColor(BG); addView(root) })
+        val scroll = ScrollView(this).apply { setBackgroundColor(BG); addView(root) }
+        // Android 15 draws edge to edge: keep content clear of status bar, nav bar, cutout and keyboard
+        scroll.setOnApplyWindowInsetsListener { v, insets ->
+            if (Build.VERSION.SDK_INT >= 30) {
+                val i = insets.getInsets(
+                    WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime()
+                )
+                v.setPadding(i.left, i.top, i.right, i.bottom)
+            } else {
+                @Suppress("DEPRECATION")
+                v.setPadding(insets.systemWindowInsetLeft, insets.systemWindowInsetTop,
+                    insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+            }
+            insets
+        }
+        setContentView(scroll)
     }
 
     private fun act(kind: Control.Kind, on: Boolean) {
@@ -214,6 +233,11 @@ class MainActivity : Activity() {
         relayStatus.text = if (!ControlService.running) "●  Stopped" else if (Relay.connected) "●  Connected to relay" else "●  Reconnecting…"
         relayStatus.setTextColor(if (ControlService.running && Relay.connected) GREEN else if (ControlService.running) Color.parseColor("#F59E0B") else RED)
         addrs.text = ips()
+        val label = if (ControlService.running) "Stop" else "Start"
+        if (toggle.text.toString() != label) {
+            toggle.text = label
+            toggle.background = rounded(if (ControlService.running) RED else GREEN, 14)
+        }
         for ((kind, view) in rows) {
             val on = Control.state(this, kind)
             view.text = if (on) "●  ON" else "●  OFF"
