@@ -75,6 +75,7 @@ class ToggleAccessibility : AccessibilityService() {
     fun setTile(labels: List<String>, desired: Boolean, kind: Control.Kind? = null): Result {
         fun done(): Boolean = kind != null && Control.state(this, kind) == desired
         val name = labels.first()
+        val want = labels.map { norm(it) }
         if (done()) return Result(true, desired, "", emptyList())
 
         if (!ensureUnlocked()) return Result(false, null, "", emptyList())
@@ -101,7 +102,7 @@ class ToggleAccessibility : AccessibilityService() {
                 val nodes = allNodes()
                 val n = if (nodes.isEmpty()) null else {
                     seen = nodes.map { describe(it) }.filter { it.isNotBlank() }.take(80)
-                    val hits = nodes.filter { nd -> val t = describe(nd).lowercase(); labels.any { t.contains(it) } }
+                    val hits = nodes.filter { nd -> val t = norm(describe(nd)); want.any { t.contains(it) } }
                     if (!loggedHits && hits.isNotEmpty()) {
                         loggedHits = true
                         hits.take(6).forEach { h ->
@@ -113,6 +114,7 @@ class ToggleAccessibility : AccessibilityService() {
                 }
                 if (n == null) {
                     miss++
+                    if (miss == 4) dumpToLogcat("tile-not-found:$name")
                     if (miss == 6) { Control.log("no '$name' tile yet, reopening panel"); openShade() }
                     if (miss == 12) pagePanel(true)
                     if (miss == 18) pagePanel(false)
@@ -165,10 +167,41 @@ class ToggleAccessibility : AccessibilityService() {
         openShade()
         try {
             Thread.sleep(2000)
+            dumpToLogcat("diagnose-button")
             return allNodes().map { describe(it) }.filter { it.isNotBlank() }.take(80)
         } finally {
             closeShade()
         }
+    }
+
+    /** Diagnostics only: device info, windows and the full node tree to logcat (tag "AR"). */
+    private fun dumpToLogcat(reason: String) {
+        try {
+            val dm = resources.displayMetrics
+            val ws = windows
+            val labelled = allNodes().size
+            Control.log("diag ${Build.MODEL} api${Build.VERSION.SDK_INT} ${dm.widthPixels}x${dm.heightPixels} windows=${ws.size} labelled=$labelled")
+            android.util.Log.i("AR", "DUMP[$reason] ${Build.MANUFACTURER} ${Build.MODEL} sdk=${Build.VERSION.SDK_INT} " +
+                    "screen=${dm.widthPixels}x${dm.heightPixels} density=${dm.density} windows=${ws.size} " +
+                    "activeRoot=${rootInActiveWindow?.packageName}")
+            ws.forEachIndexed { i, w ->
+                val b = Rect(); w.getBoundsInScreen(b)
+                android.util.Log.i("AR", "DUMP win#$i type=${w.type} layer=${w.layer} active=${w.isActive} " +
+                        "focused=${w.isFocused} bounds=$b pkg=${w.root?.packageName}")
+                w.root?.let { walkDump(it, 0, i, intArrayOf(0)) }
+            }
+            android.util.Log.i("AR", "DUMP[$reason] end")
+        } catch (t: Throwable) {
+            android.util.Log.w("AR", "dump failed: $t")
+        }
+    }
+
+    private fun walkDump(n: AccessibilityNodeInfo, depth: Int, win: Int, count: IntArray) {
+        if (count[0]++ >= 400 || depth > 25) return
+        val b = Rect(); n.getBoundsInScreen(b)
+        android.util.Log.i("AR", "DUMP w$win d$depth ${n.className} id=${n.viewIdResourceName} " +
+                "text='${n.text}' desc='${n.contentDescription}' click=${n.isClickable} en=${n.isEnabled} $b")
+        for (i in 0 until n.childCount) n.getChild(i)?.let { walkDump(it, depth + 1, win, count) }
     }
 
     private fun pagePanel(left: Boolean) {
@@ -182,6 +215,10 @@ class ToggleAccessibility : AccessibilityService() {
         dispatchGesture(GestureDescription.Builder()
             .addStroke(GestureDescription.StrokeDescription(p, 0, 220)).build(), null, null)
     }
+
+    /** Lowercase and collapse every run of non-letters/digits to one space, so "Flight\nmode", "Flight,mode" and "flight mode" all match. */
+    private val nonWord = Regex("[^\\p{L}\\p{N}]+")
+    private fun norm(s: String) = s.lowercase().replace(nonWord, " ").trim()
 
     private fun describe(n: AccessibilityNodeInfo) =
         listOfNotNull(n.text?.toString(), n.contentDescription?.toString()).joinToString(" | ")
