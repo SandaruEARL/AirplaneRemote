@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?><LinearLayout android:id="@+id/screen" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/bg" android:layout_width="match_parent" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="28dp">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:textAppearance="?attr/textAppearanceHeadlineSmall" android:textColor="?attr/colorOnSurface" android:textStyle="bold"/>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_subtitle" android:textAppearance="?attr/textAppearanceBodyMedium" android:textColor="?attr/colorOnSurfaceVariant"/>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_theme" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:minHeight="40dp" android:text="@string/theme_auto"/>
+        </LinearLayout><com.google.android.material.tabs.TabLayout android:id="@+id/tabs" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@color/bg" app:tabGravity="fill" app:tabMode="fixed" android:layout_width="match_parent"><com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tab_status"/><com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tab_setup"/><com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tab_activity"/></com.google.android.material.tabs.TabLayout><LinearLayout android:id="@+id/warning" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="28dp" android:paddingVertical="8dp" android:visibility="gone"><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/warning_body" android:textColor="@color/status_bad" android:textStyle="bold"/><com.google.android.material.button.MaterialButton android:id="@+id/btn_warning" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/action_enable_accessibility"/></LinearLayout><androidx.core.widget.NestedScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:background="@color/bg" android:clipToPadding="false" android:descendantFocusability="beforeDescendants" android:fillViewport="true" android:layout_weight="1">
+
+    <LinearLayout android:id="@+id/root" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="true" android:focusableInTouchMode="true" android:orientation="vertical" android:paddingHorizontal="28dp" android:paddingBottom="24dp">
+
+        <!-- header -->
+        
+
+        <!-- hero: server + PC link -->
+        
+
+        <!-- live radio state: read-only, nothing to flip here -->
+        
+
+        
+
+        <!-- setup -->
+        
+
+        
+
+        <!-- pairing -->
+        
+
+        
+
+        <!-- network -->
+        
+
+        
+
+        <!-- activity log -->
+        
+
+        
+
+        <!-- about -->
+        
+
+        
+    <LinearLayout android:id="@+id/tab_status" android:layout_height="wrap_content" android:orientation="vertical" android:layout_width="match_parent"><LinearLayout style="@style/Card" android:layout_marginTop="20dp" android:orientation="horizontal">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="20dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:letterSpacing="0.1" android:text="@string/overline_link" android:textAppearance="?attr/textAppearanceLabelSmall" android:textColor="?attr/colorOnSurfaceVariant" android:textStyle="bold"/>
+
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_pill" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp" android:paddingVertical="6dp">
+
+                        <View android:id="@+id/pill_dot" style="@style/Dot" android:layout_marginEnd="6dp"/>
+
+                        <TextView android:id="@+id/pill_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceLabelLarge" android:textColor="?attr/colorOnSurface"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView android:id="@+id/hero_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textAppearance="?attr/textAppearanceHeadlineMedium" android:textColor="?attr/colorOnSurface" android:textStyle="bold"/>
+
+                <TextView android:id="@+id/hero_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textAppearance="?attr/textAppearanceBodyMedium" android:textColor="?attr/colorOnSurfaceVariant"/>
+
+                <com.google.android.material.button.MaterialButton android:id="@+id/btn_toggle" style="@style/Widget.Material3.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:minHeight="52dp" android:text="@string/action_start"/>
+            </LinearLayout>
+        </LinearLayout><TextView style="@style/Overline" android:text="@string/section_radios"/><GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="-4dp" android:columnCount="2">
+
+            <LinearLayout style="@style/Chip">
+                <TextView style="@style/ChipName" android:drawableStart="@drawable/ic_radio_airplane" android:text="@string/radio_airplane"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <View android:id="@+id/dot_airplane" style="@style/Dot"/>
+                    <TextView android:id="@+id/st_airplane" style="@style/ChipState"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Chip">
+                <TextView style="@style/ChipName" android:drawableStart="@drawable/ic_radio_wifi" android:text="@string/radio_wifi"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <View android:id="@+id/dot_wifi" style="@style/Dot"/>
+                    <TextView android:id="@+id/st_wifi" style="@style/ChipState"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Chip">
+                <TextView style="@style/ChipName" android:drawableStart="@drawable/ic_radio_bluetooth" android:text="@string/radio_bluetooth"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <View android:id="@+id/dot_bluetooth" style="@style/Dot"/>
+                    <TextView android:id="@+id/st_bluetooth" style="@style/ChipState"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Chip">
+                <TextView style="@style/ChipName" android:drawableStart="@drawable/ic_radio_data" android:text="@string/radio_data"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <View android:id="@+id/dot_data" style="@style/Dot"/>
+                    <TextView android:id="@+id/st_data" style="@style/ChipState"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Chip" android:layout_columnSpan="2">
+                <TextView style="@style/ChipName" android:drawableStart="@drawable/ic_radio_hotspot" android:text="@string/radio_hotspot"/>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <View android:id="@+id/dot_hotspot" style="@style/Dot"/>
+                    <TextView android:id="@+id/st_hotspot" style="@style/ChipState"/>
+                </LinearLayout>
+            </LinearLayout>
+        </GridLayout></LinearLayout><LinearLayout android:id="@+id/tab_setup" android:layout_height="wrap_content" android:orientation="vertical" android:layout_width="match_parent" android:visibility="gone"><TextView style="@style/Overline" android:text="@string/section_setup"/><LinearLayout style="@style/Card" android:orientation="vertical" android:padding="16dp">
+
+            <LinearLayout style="@style/KvRow">
+                <TextView style="@style/KvLabel" android:text="@string/label_backend"/>
+                <TextView android:id="@+id/backend" style="@style/KvValue"/>
+            </LinearLayout>
+
+            <LinearLayout style="@style/KvRow">
+                <TextView style="@style/KvLabel" android:text="@string/label_accessibility"/>
+                <TextView android:id="@+id/acc_status" style="@style/KvValue"/>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_accessibility" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/action_enable_accessibility"/>
+        </LinearLayout><TextView style="@style/Overline" android:text="@string/lock_title"/><LinearLayout style="@style/Card" android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lock_body"/>
+<RadioGroup android:id="@+id/lock_group" android:layout_width="match_parent" android:layout_height="wrap_content"><com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/lock_none" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lock_none"/><com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/lock_pin" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lock_pin"/><com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/lock_password" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lock_password"/><com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/lock_pattern" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lock_pattern"/></RadioGroup>
+<com.google.android.material.textfield.TextInputLayout android:id="@+id/pin_layout" android:layout_width="match_parent" android:layout_height="wrap_content" app:endIconMode="password_toggle"><com.google.android.material.textfield.TextInputEditText android:id="@+id/pin_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/lock_hint"/></com.google.android.material.textfield.TextInputLayout>
+<com.earlixlabs.airplanectl.ui.PatternView android:id="@+id/pattern_view" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal"/>
+<TextView android:id="@+id/lock_status" android:layout_width="match_parent" android:layout_height="wrap_content"/></LinearLayout><TextView style="@style/Overline" android:text="@string/section_pairing"/><LinearLayout style="@style/Card" android:orientation="vertical" android:padding="16dp">
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_pair" style="@style/Widget.Material3.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="@string/action_pair"/>
+
+            <TextView android:id="@+id/pair_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="16dp" android:textAppearance="?attr/textAppearanceBodyMedium" android:textColor="?attr/colorOnSurfaceVariant"/>
+
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/key_layout" style="?attr/textInputOutlinedStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:hint="@string/hint_key" app:endIconContentDescription="@string/copy_key" app:endIconDrawable="@drawable/ic_copy" app:endIconMode="custom">
+
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/key_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:cursorVisible="false" android:focusable="false" android:inputType="textMultiLine|textNoSuggestions" android:typeface="monospace"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/port_layout" style="?attr/textInputOutlinedStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:hint="@string/hint_port" app:helperText="@string/helper_port">
+
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/port_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="5"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            
+        </LinearLayout><TextView style="@style/Overline" android:text="@string/section_network"/><LinearLayout style="@style/Card" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:id="@+id/addrs" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceBodyMedium" android:textColor="?attr/colorOnSurface" android:textIsSelectable="true" android:typeface="monospace"/>
+        </LinearLayout></LinearLayout><LinearLayout android:id="@+id/tab_activity" android:layout_height="wrap_content" android:orientation="vertical" android:layout_width="match_parent" android:visibility="gone"><TextView style="@style/Overline" android:text="@string/section_activity"/><LinearLayout style="@style/Card" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:id="@+id/activity" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="96dp" android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurface" android:textIsSelectable="true" android:typeface="monospace"/>
+        </LinearLayout><TextView style="@style/Overline" android:text="@string/section_about"/><LinearLayout style="@style/Card" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingExtra="4dp" android:text="@string/about_body" android:textAppearance="?attr/textAppearanceBodyMedium" android:textColor="?attr/colorOnSurface"/>
+        </LinearLayout></LinearLayout></LinearLayout>
+</androidx.core.widget.NestedScrollView></LinearLayout>

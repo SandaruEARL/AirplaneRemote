@@ -1,4 +1,6 @@
-package com.earlixlabs.airplanectl
+package com.earlixlabs.airplanectl.control
+
+import com.earlixlabs.airplanectl.ToggleAccessibility
 
 import android.Manifest
 import android.annotation.SuppressLint

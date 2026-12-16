@@ -1,5 +1,10 @@
 package com.earlixlabs.airplanectl
 
+import android.os.Bundle
+import com.earlixlabs.airplanectl.data.LockStore
+import com.earlixlabs.airplanectl.data.LockType
+import com.earlixlabs.airplanectl.control.Control
+
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.app.KeyguardManager
@@ -325,12 +330,51 @@ class ToggleAccessibility : AccessibilityService() {
         return !locked()
     }
 
+    /** Password or pattern. One try only, so a wrong secret cannot cause a lockout. */
+    private fun unlockOnce(type: LockType, secret: String): Boolean {
+        Control.log("phone locked, unlocking with ${type.name.lowercase()}")
+        Control.wake(this, 30_000)
+        Thread.sleep(1200)
+        swipeUp()
+        Thread.sleep(1200)
+        val sent = if (type == LockType.PASSWORD) typePassword(secret) else drawPattern(secret)
+        if (sent && waitUnlocked()) { Control.log("unlocked"); Thread.sleep(1000); return true }
+        Control.log(if (sent) "could not unlock: check the saved ${type.name.lowercase()}" else "lock screen field not found")
+        return false
+    }
+
+    private fun typePassword(text: String): Boolean {
+        val field = allNodes().firstOrNull { it.isEditable } ?: return false
+        val args = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text) }
+        if (!field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) return false
+        Thread.sleep(400)
+        if (Build.VERSION.SDK_INT >= 30 &&
+            field.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)) return true
+        return tapEnter()
+    }
+
+    private fun drawPattern(dots: String): Boolean {
+        val grid = allNodes().firstOrNull { it.viewIdResourceName?.contains("lockPattern", true) == true } ?: return false
+        val r = Rect(); grid.getBoundsInScreen(r)
+        val p = Path()
+        dots.forEachIndexed { n, ch ->
+            val i = ch - '1'
+            val x = r.left + r.width() * (i % 3 + 0.5f) / 3
+            val y = r.top + r.height() * (i / 3 + 0.5f) / 3
+            if (n == 0) p.moveTo(x, y) else p.lineTo(x, y)
+        }
+        return dispatchGesture(GestureDescription.Builder()
+            .addStroke(GestureDescription.StrokeDescription(p, 0, 180L * dots.length)).build(), null, null)
+    }
+
     /** If the phone is locked: wake it, swipe up, type the saved PIN. True when unlocked. */
     @Synchronized
     fun ensureUnlocked(): Boolean {
         if (!locked()) return true
-        val pin = Prefs.pin(this)
-        if (pin.isBlank()) { Control.log("phone is LOCKED and no PIN is saved in the app"); return false }
+        val type = LockStore.type(this)
+        val pin = LockStore.secret(this)
+        if (type == LockType.NONE || pin.isBlank()) { Control.log("phone is LOCKED and no unlock method is saved in the app"); return false }
+        if (type != LockType.PIN) return unlockOnce(type, pin)
         Control.log("phone locked, unlocking")
         for (attempt in 1..2) {
             Control.wake(this, 30_000)
