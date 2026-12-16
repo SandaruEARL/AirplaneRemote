@@ -44,8 +44,6 @@
     <string name="hint_port">Port</string>
     <string name="helper_port">1024–65535</string>
     <string name="port_error">Enter a port between 1024 and 65535</string>
-    <string name="hint_pin">Auto-unlock PIN</string>
-    <string name="helper_pin">Optional. Stored only on this phone.</string>
 
     <string name="action_enable_accessibility">Open settings</string>
     <string name="action_start">Start server</string>

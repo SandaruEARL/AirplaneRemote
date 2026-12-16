@@ -14,8 +14,6 @@ object Prefs {
             .also { p.edit().putString("t2", it).apply() }
     }
 
-    fun pin(c: Context): String = sp(c).getString("pin", "") ?: ""
-    fun setPin(c: Context, v: String) = sp(c).edit().putString("pin", v.filter { it.isDigit() }).apply()
 
     /** 0 = follow system, 1 = light, 2 = dark */
     fun theme(c: Context): Int = sp(c).getInt("theme", 0)
