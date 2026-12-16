@@ -1,4 +1,7 @@
-package com.earlixlabs.airplanectl
+package com.earlixlabs.airplanectl.network
+
+import com.earlixlabs.airplanectl.data.Prefs
+import com.earlixlabs.airplanectl.service.ControlService
 
 import org.json.JSONObject
 import java.net.HttpURLConnection

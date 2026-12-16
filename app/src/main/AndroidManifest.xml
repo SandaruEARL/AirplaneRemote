@@ -18,13 +18,14 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="Airplane Remote"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:label="@string/app_name"
+        android:theme="@style/Theme.AirplaneCtl">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
-            android:launchMode="singleTask">
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize|stateHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -32,7 +33,7 @@
         </activity>
 
         <service
-            android:name=".ControlService"
+            android:name=".service.ControlService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
             <property

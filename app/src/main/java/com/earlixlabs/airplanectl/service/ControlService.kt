@@ -1,4 +1,9 @@
-package com.earlixlabs.airplanectl
+package com.earlixlabs.airplanectl.service
+
+import com.earlixlabs.airplanectl.ToggleAccessibility
+import com.earlixlabs.airplanectl.control.Control
+import com.earlixlabs.airplanectl.data.Prefs
+import com.earlixlabs.airplanectl.network.Relay
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -29,6 +34,10 @@ import kotlin.concurrent.thread
 class ControlService : Service() {
     companion object {
         @Volatile var running = false
+
+        /** While now < pairUntil, GET /pair hands the pairing key to the first caller (one shot). */
+        @Volatile var pairUntil = 0L
+        @Volatile var pairedAt = 0L
 
         fun parseQuery(raw: String): Map<String, String> =
             raw.substringAfter("?", "").split("&")
@@ -100,6 +109,12 @@ class ControlService : Service() {
             if (token.isEmpty()) token = q["t"].orEmpty()
 
             val out = it.getOutputStream()
+            if (path == "/pair" && System.currentTimeMillis() < pairUntil) {
+                pairUntil = 0
+                pairedAt = System.currentTimeMillis()
+                return respond(out, 200,
+                    JSONObject().put("token", Prefs.token(this)).put("port", Prefs.port(this)).toString())
+            }
             if (!MessageDigest.isEqual(token.toByteArray(), Prefs.token(this).toByteArray())) {
                 return respond(out, 401, """{"error":"unauthorized"}""")
             }

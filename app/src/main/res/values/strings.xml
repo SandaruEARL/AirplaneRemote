@@ -1,3 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Airplane Remote</string>
+    <string name="app_subtitle">Phone side of your PC rotator</string>
     <string name="a11y_desc">Opens Quick Settings and taps the Mobile data / Flight mode tile when you send a command from your computer.</string>
+
+    <string name="overline_link">PC LINK</string>
+    <string name="section_radios">PHONE RIGHT NOW</string>
+    <string name="section_setup">SETUP</string>
+    <string name="section_pairing">PAIRING</string>
+    <string name="section_network">NETWORK ADDRESSES</string>
+    <string name="section_activity">ACTIVITY</string>
+
+    <string name="hero_running">Server running</string>
+    <string name="hero_stopped">Server stopped</string>
+    <string name="hero_sub_connected">Port %1$d · PC connected</string>
+    <string name="hero_sub_reconnecting">Port %1$d · waiting for PC…</string>
+    <string name="hero_sub_stopped">Start it so your computer can reach this phone.</string>
+
+    <string name="pill_online">Online</string>
+    <string name="pill_waiting">Waiting</string>
+    <string name="pill_stopped">Stopped</string>
+
+    <string name="label_backend">Backend</string>
+    <string name="label_accessibility">Accessibility</string>
+    <string name="backend_root">Root</string>
+    <string name="backend_a11y">Accessibility only</string>
+    <string name="acc_on">Enabled</string>
+    <string name="acc_off">Not enabled</string>
+    <string name="addresses_none">none</string>
+    <string name="activity_none">No activity yet. Commands from the PC show up here.</string>
+
+    <string name="radio_airplane">Airplane mode</string>
+    <string name="radio_wifi">Wi-Fi</string>
+    <string name="radio_bluetooth">Bluetooth</string>
+    <string name="radio_data">Mobile data</string>
+    <string name="radio_hotspot">Hotspot</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
+
+    <string name="hint_key">Pairing key (manual fallback, tap to copy)</string>
+    <string name="copy_key">Copy pairing key</string>
+    <string name="key_copied">Pairing key copied</string>
+    <string name="hint_port">Port</string>
+    <string name="helper_port">1024–65535</string>
+    <string name="port_error">Enter a port between 1024 and 65535</string>
+
+    <string name="action_enable_accessibility">Open settings</string>
+    <string name="action_start">Start server</string>
+    <string name="action_stop">Stop server</string>
+
+    <string name="action_pair">Pair a computer</string>
+    <string name="pair_idle">One tap, no key to copy. Press Pair on your computer after this.</string>
+    <string name="pair_open">Open for %1$ds · press Pair on your computer</string>
+    <string name="pair_done">Paired with your computer</string>
+    <string name="theme_auto">Theme: Auto</string>
+    <string name="theme_light">Theme: Light</string>
+    <string name="theme_dark">Theme: Dark</string>
+
+    <string name="section_about">ABOUT</string>
+    <string name="about_body">Airplane Remote\nBuilt with Kotlin · Material 3\nDeveloped by Sandaru Lashan · 2026</string>
+    <string name="tab_status">Status</string>
+    <string name="tab_setup">Setup</string>
+    <string name="tab_activity">Activity</string>
+    <string name="lock_title">Use when the phone is locked</string>
+    <string name="lock_body">Choose how your screen is locked. The app uses it to unlock the phone before running a command. It is stored encrypted on this phone. Fingerprint and face cannot be saved: choose the backup PIN, password or pattern of your phone.</string>
+    <string name="lock_none">Do not unlock</string>
+    <string name="lock_pin">PIN</string>
+    <string name="lock_password">Password</string>
+    <string name="lock_pattern">Pattern</string>
+    <string name="lock_hint">PIN or password</string>
+    <string name="lock_saved">Saved</string>
+    <string name="lock_unsaved">Not saved yet</string>
+    <string name="pattern_short">Connect at least 4 dots</string>
+    <string name="warning_body">Accessibility is off, so remote commands will not work.</string>
+    <string name="acc_dialog_title">Accessibility permission needed</string>
+    <string name="acc_dialog_body">Airplane Remote uses the accessibility service to read the screen, tap Quick Settings tiles and, if you save it, enter your screen lock. It does this to run the commands you send from your paired computer. Without it, those commands will not work.</string>
+    <string name="acc_dialog_ok">Agree and open settings</string>
 </resources>

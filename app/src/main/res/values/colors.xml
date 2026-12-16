@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#1565C0</color>
+    <color name="bg">#F3F6FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="raised">#EDF2FA</color>
+    <color name="line">#D0DAEA</color>
+    <color name="ink">#101828</color>
+    <color name="muted">#5B6B84</color>
+    <color name="accent">#1F5FD6</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="tonal">#D9E6FF</color>
+    <color name="on_tonal">#0A2559</color>
+    <color name="status_ok">#1B7F4B</color>
+    <color name="status_warn">#8A5A00</color>
+    <color name="status_bad">#BA1A1A</color>
 </resources>
