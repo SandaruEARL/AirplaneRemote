@@ -29,6 +29,12 @@ Releases: coming soon
 
 Or [build from source](#setup)
 
+Desktop client (Windows and Linux)
+
+[Download from Releases](https://github.com/SandaruEARL/remote_airplane_python_client/releases): Windows `.exe`, Linux `.deb`, `.rpm` and AppImage
+
+Repo: [SandaruEARL/remote_airplane_python_client](https://github.com/SandaruEARL/remote_airplane_python_client)
+
 ## Setup
 
 ### Requirements
@@ -56,19 +62,26 @@ Windows: use `gradlew.bat`. Or open the folder in Android Studio and press Run.
 3. Optional: save your PIN, password or pattern so the app can unlock the phone.
 4. Set the port (default `8765`) and tap **Start server**.
 
-### 3. Pair your computer
+### 3. Desktop client
+
+Get the client from [remote_airplane_python_client](https://github.com/SandaruEARL/remote_airplane_python_client). Download a build from [Releases](https://github.com/SandaruEARL/remote_airplane_python_client/releases), or run it from source:
+
+```
+git clone https://github.com/SandaruEARL/remote_airplane_python_client.git
+cd remote_airplane_python_client
+python3 main.py
+```
+
+Install as an app:
+
+- Linux: `./install.sh` (needs `python3-tk`)
+- Windows: run `install_windows.bat`
+
+On first start the client asks which interface to use (tkinter or PySide6) and then waits for pairing. It finds the phone on your network, or reaches it through the relay.
+
+### 4. Pair your computer
 
 Tap **Pair a computer** on the phone, then press **Pair** in the client within 120 seconds.
-
-### 4. Desktop client
-
-```
-sudo apt install -y python3-tk adb
-python3 client/airplane_client.py
-```
-
-- App mode: phone IP, port `8765`, token.
-- ADB mode (fallback): Settings > Developer options > Wireless debugging, pair once with `adb pair IP:PAIRPORT`, then use the `IP:PORT` shown on that screen.
 
 ## Security
 
@@ -122,7 +135,7 @@ Push a tag like `v1.0.4` and the **Release APK** workflow builds, signs and publ
 
 ## Author
 
-Sandaru Lashan, 
+Sandaru Lashan, [EarlixLabs](https://github.com/SandaruEARL)
 
 ## Grateful
 
