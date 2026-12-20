@@ -122,7 +122,7 @@ Push a tag like `v1.0.4` and the **Release APK** workflow builds, signs and publ
 
 ## Author
 
-Sandaru Lashan, [EarlixLabs](https://github.com/SandaruEARL)
+Sandaru Lashan, 
 
 ## Grateful
 
