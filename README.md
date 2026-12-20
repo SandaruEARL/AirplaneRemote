@@ -131,11 +131,11 @@ Push a tag like `v1.0.4` and the **Release APK** workflow builds, signs and publ
 
 ## Interface
 
-<img src="docs/screenshots/interface.png" alt="Interface" width="400">
+<img src="docs/screenshots/interface.png" alt="Interface" width="350">
 
 ## Author
 
-Sandaru Lashan, [EarlixLabs](https://github.com/SandaruEARL)
+Sandaru Earl
 
 ## Grateful
 
