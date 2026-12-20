@@ -118,7 +118,7 @@ Push a tag like `v1.0.4` and the **Release APK** workflow builds, signs and publ
 
 ## Interface
 
-![Interface](docs/screenshots/interface.png)
+<img src="docs/screenshots/interface.png" alt="Interface" width="400">
 
 ## Author
 
